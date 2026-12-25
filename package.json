@@ -6,6 +6,18 @@
   "module": "dist/esm/index.js",
   "type": "module",
   "types": "dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
   "repository": "https://github.com/jcalixte/retrobus",
   "author": "Julien Calixte <julien.calixte@theodo.com>",
   "license": "MIT",
@@ -15,7 +27,7 @@
     "test:coverage": "vitest --coverage && rm -rf coverage",
     "test:watch": "vitest --watch",
     "lint": "prettier --write .",
-    "prepare": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json",
+    "prepare": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }))\"",
     "release": "release-it"
   },
   "devDependencies": {
