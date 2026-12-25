@@ -38,6 +38,8 @@ pnpm:
 pnpm add retrobus
 ```
 
+Retrobus ships as an ES module only. CommonJS projects can still `require('retrobus')` on Node 20.19+ or 22.12+.
+
 # Usage
 
 `Retrobus` implements 4 methods:
