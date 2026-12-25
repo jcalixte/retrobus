@@ -1,7 +1,7 @@
 <p align="center">
 
 <img src="docs/logo.svg" alt="logo">
-  
+
 </p>
 
 ![npm](https://img.shields.io/npm/v/retrobus?style=for-the-badge)
