@@ -13,7 +13,10 @@
   "files": [
     "dist"
   ],
-  "repository": "https://github.com/jcalixte/retrobus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jcalixte/retrobus.git"
+  },
   "author": "Julien Calixte <julien.calixte@theodo.com>",
   "license": "MIT",
   "private": false,
