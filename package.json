@@ -19,6 +19,7 @@
   },
   "author": "Julien Calixte <julien.calixte@theodo.com>",
   "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
   "private": false,
   "scripts": {
     "test": "vitest",
