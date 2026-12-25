@@ -409,6 +409,27 @@ describe('with `create event bus`', () => {
     expect(callback).toHaveBeenCalledOnce()
   })
 
+  it('emits without a payload when the payload type includes undefined', () => {
+    const callback = vi.fn()
+    const eventBus = createEventBus<string[] | undefined>()
+
+    eventBus.addEventBusListener(callback)
+
+    eventBus.emit()
+    eventBus.emit(['a'])
+
+    expect(callback).toHaveBeenNthCalledWith(1)
+    expect(callback).toHaveBeenNthCalledWith(2, ['a'])
+  })
+
+  it('still requires a payload when the payload type excludes undefined', () => {
+    const eventBus = createEventBus<boolean>()
+
+    // @ts-expect-error payload is required
+    eventBus.emit()
+    eventBus.emit(true)
+  })
+
   it('removes a specific listener', () => {
     const callback1 = vi.fn()
     const callback2 = vi.fn()

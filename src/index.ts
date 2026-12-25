@@ -203,7 +203,8 @@ export const clearEmittedEvents = (name?: string | symbol) => {
  */
 export const createEventBus = <T>(event: string | symbol = Symbol()) => {
   return {
-    emit: (payload: T) => emit<T>(event, payload),
+    emit: (...args: undefined extends T ? [payload?: T] : [payload: T]) =>
+      emit(event, ...args),
     clearEmittedEvents: () => clearEmittedEvents(event),
     addEventBusListener: (callback: (payload: T) => void, options?: Options) =>
       addEventBusListener(event, callback, options),
