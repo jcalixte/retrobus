@@ -10,6 +10,9 @@
       "default": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "repository": "https://github.com/jcalixte/retrobus",
   "author": "Julien Calixte <julien.calixte@theodo.com>",
   "license": "MIT",
@@ -19,7 +22,7 @@
     "test:coverage": "vitest --coverage && rm -rf coverage",
     "test:watch": "vitest --watch",
     "lint": "prettier --write .",
-    "prepare": "tsc -p tsconfig.json",
+    "prepare": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
     "release": "release-it"
   },
   "devDependencies": {
