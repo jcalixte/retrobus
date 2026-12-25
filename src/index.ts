@@ -72,7 +72,7 @@ export const addEventBusListener = (
       }
       case 'last-one':
       default: {
-        const args = emittedEventArgs[emittedEventArgs.length - 1]
+        const args = emittedEventArgs[emittedEventArgs.length - 1] ?? []
 
         callback(...args)
         break
